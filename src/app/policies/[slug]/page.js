@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 
 const titles = { privacy: "Privacy policy", terms: "Terms", refunds: "Refunds and warranty" };
 
+export function generateStaticParams() {
+  return Object.keys(titles).map((slug) => ({ slug }));
+}
+
 export default async function PolicyPage({ params }) {
   const { slug } = await params;
   if (!titles[slug]) notFound();
