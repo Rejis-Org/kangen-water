@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #f6f7f9;
+  --color-deep: #d3e1f5;
+  --color-ink: #10203a;
+  --color-gold: #8f6410;
+  --color-aqua: #0877b8;
+  --font-sans: var(--font-body), sans-serif;
+  --font-display: var(--font-head), sans-serif;
+}
+
+body {
+  color: var(--color-ink);
+  background: var(--color-night);
+}
+
+@utility glass {
+  border: 1px solid rgb(255 255 255 / 0.7);
+  background: rgb(247 250 255 / 0.55);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 20px 50px -24px rgb(16 32 58 / 0.3);
+}
+
