@@ -37,9 +37,9 @@ export default function Hero() {
 
   return (
     <>
-      <section ref={hero} className="relative -mt-18 h-[160svh] bg-[linear-gradient(#fff,#e6e9ee)]">
-        <div className="sticky top-0 mx-auto grid h-svh max-w-6xl grid-rows-[auto_1fr] items-center gap-4 overflow-hidden px-5 pt-24 pb-6 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-1 lg:pt-18">
-          <motion.div style={{ y: textY, opacity: textOpacity }} className="relative z-10 text-center lg:text-left">
+      <section ref={hero} className="relative -mt-18 md:h-[160svh] bg-[linear-gradient(#fff,#e6e9ee)]">
+        <div className="mx-auto grid max-w-6xl content-start items-center gap-4 max-md:min-h-[calc(100svh+2rem)] overflow-hidden md:sticky md:top-0 md:h-svh md:grid-rows-[auto_1fr] px-5 pt-24 pb-6 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-1 lg:pt-18">
+          <motion.div style={{ y: textY, opacity: textOpacity }} className="relative z-10 text-center max-md:!transform-none max-md:!opacity-100 lg:text-left">
             <h1 className="font-display text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               {words.map((word, i) => (
                 <motion.span key={i} initial={{ opacity: 0, y: 30, filter: "blur(12px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.9, delay: 0.2 + i * 0.15, ease }} className="mr-[0.25em] inline-block">
@@ -49,13 +49,14 @@ export default function Hero() {
             </h1>
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.9, ease }}>
               <p className="mx-auto mt-4 max-w-md text-lg text-ink/75 lg:mx-0">A water ionizer made with Japan technology, built for your kitchen.</p>
-              <div className="mt-6 flex justify-center gap-3 lg:justify-start">
+              <p className="mt-3 font-bold md:hidden">LeveLuk K8: pay 80% cash and 20% Pi coin</p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
                 <Button href="/order"><ShoppingCart size={18} />Order now</Button>
                 <Button href="/chats" variant="outline"><MessageCircle size={18} />Message us</Button>
               </div>
             </motion.div>
           </motion.div>
-          <motion.div style={{ scale }} className="relative h-full min-h-0 w-full lg:h-[75svh]">
+          <motion.div style={{ scale }} className="relative h-72 min-h-0 w-full max-md:!transform-none md:h-full lg:h-[75svh]">
             <motion.div initial={{ opacity: 0, y: 80, scale: 0.8, filter: "blur(20px)" }} animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }} transition={{ duration: 1.8, ease }} className="relative h-full">
               <Image src="/images/machine.png" alt="Sample water ionizer filling a glass" fill priority sizes="(min-width: 1024px) 600px, 100vw" className="object-contain drop-shadow-[0_35px_35px_rgb(16_32_58/0.25)]" />
             </motion.div>

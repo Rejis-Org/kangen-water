@@ -24,7 +24,7 @@ export default function Features() {
 
   return (
     <>
-      <section id="features" className="mx-auto max-w-5xl px-5 py-24">
+      <section id="features" className="mx-auto max-w-5xl px-5 py-12 md:py-24">
         <Reveal>
           <h2 className="font-display text-3xl font-bold sm:text-4xl">About the machine</h2>
         </Reveal>
@@ -43,10 +43,24 @@ export default function Features() {
           })}
         </div>
       </section>
-      <section id="order" ref={order} className="bg-white px-5 py-24">
+      <section id="order" ref={order} className="bg-white px-5 py-12 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl font-bold sm:text-4xl">How to order</h2>
-          <div className="relative mt-12">
+          <ol className="mt-8 space-y-4 text-left md:hidden">
+            {steps.map((step, i) => {
+              const StepIcon = stepIcons[i];
+              return (
+                <li key={step.title} className="flex gap-4 rounded-2xl bg-night p-4">
+                  <StepIcon size={24} className="shrink-0 text-gold" />
+                  <div>
+                    <h3 className="font-bold">{step.title}</h3>
+                    <p className="text-ink/75">{step.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="relative mt-12 hidden md:block">
             <div className="absolute inset-x-[16.66%] top-7 h-0.5 bg-ink/10">
               <motion.div className="h-full origin-left bg-linear-to-r from-aqua to-gold" initial={false} animate={{ scaleX: active / (steps.length - 1) }} transition={{ duration: 0.7, ease: "easeInOut" }} />
             </div>
@@ -66,7 +80,7 @@ export default function Features() {
               })}
             </ol>
           </div>
-          <div className="relative mt-10 overflow-hidden rounded-3xl bg-night">
+          <div className="relative mt-10 hidden overflow-hidden rounded-3xl bg-night md:block">
             <AnimatePresence mode="wait" initial={false} custom={dir}>
               <motion.div key={active} custom={dir} variants={slide} initial="enter" animate="show" exit="leave" transition={{ duration: 0.35, ease: "easeOut" }} className="flex min-h-56 flex-col items-center justify-center gap-4 p-8">
                 <Icon size={48} strokeWidth={1.25} className="text-gold" />

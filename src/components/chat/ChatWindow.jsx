@@ -7,22 +7,51 @@ import { Paperclip, SendHorizontal, UserRound } from "lucide-react";
 import { motion } from "motion/react";
 
 const start = [{ id: 1, mine: false, text: "Hello! How can we help you with your Kangen Water order?" }];
-const quick = ["How much is the machine?", "How do I pay with Pi?", "Do you deliver?"];
+const answers = {
+  "How much is the machine?": "The seller will confirm the price here.",
+  "How do I pay with Pi?": "Pay 80% in cash and 20% in Pi coin. Wait for the seller to confirm the total before paying.",
+  "Do you deliver?": "The seller will confirm delivery details here.",
+};
+const fallback = "Thanks for your message. Tap \"Talk to a person\" to ask the seller.";
 
 export default function ChatWindow() {
   const [messages, setMessages] = useState(start);
   const [text, setText] = useState("");
-  const [notice, setNotice] = useState("Preview only. Messages are not sent yet.");
+  const [notice, setNotice] = useState("Preview only. The seller cannot see messages yet.");
+  const [human, setHuman] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const paused = useRef(false);
   const end = useRef(null);
 
   useEffect(() => {
     end.current?.scrollIntoView({ block: "nearest" });
   }, [messages]);
 
-  function send(value) {
-    if (!value.trim()) return;
-    setMessages((list) => [...list, { id: list.length + 1, mine: true, text: value.trim() }]);
+  function add(message) {
+    setMessages((list) => [...list, { ...message, id: list.length + 1 }]);
+  }
+
+  async function send(value) {
+    if (!value.trim() || busy) return;
+    const mine = { mine: true, text: value.trim() };
+    add(mine);
     setText("");
+    if (human) return;
+
+    setBusy(true);
+    let reply = answers[mine.text] ?? fallback;
+    try {
+      const response = await fetch("/api/chat", { method: "POST", body: JSON.stringify({ messages: [...messages, mine] }) });
+      if (response.ok) reply = (await response.json()).text;
+    } catch {}
+    if (!paused.current) add({ mine: false, auto: true, text: reply });
+    setBusy(false);
+  }
+
+  function askPerson() {
+    paused.current = true;
+    setHuman(true);
+    setMessages((list) => [...list, { id: list.length + 1, mine: false, text: "You asked for a person. Auto replies are paused until the seller answers." }]);
   }
 
   return (
@@ -40,17 +69,28 @@ export default function ChatWindow() {
         <div role="log" className="flex-1 space-y-3 overflow-y-auto bg-night p-5">
           {messages.map((message) => (
             <motion.p key={message.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`w-fit max-w-[80%] rounded-2xl px-5 py-3 text-base break-words md:max-w-lg md:text-lg ${message.mine ? "ml-auto rounded-br-sm bg-ink text-white" : "rounded-bl-sm border border-ink/10 bg-white"}`}>
+              {message.auto && <span className="block text-xs font-bold text-ink/50">Auto reply</span>}
               {message.text}
             </motion.p>
           ))}
+          {busy && !human && (
+            <div role="status" aria-label="Typing" className="flex w-fit gap-1.5 rounded-2xl rounded-bl-sm border border-ink/10 bg-white px-5 py-4">
+              {[0, 1, 2].map((dot) => (
+                <motion.span key={dot} animate={{ y: [0, -6, 0] }} transition={{ duration: 0.8, repeat: Infinity, delay: dot * 0.15 }} className="size-2 rounded-full bg-ink/50" />
+              ))}
+            </div>
+          )}
           <div ref={end} />
         </div>
         <div className="flex flex-wrap gap-2 border-t border-ink/10 px-4 pt-3 md:flex-nowrap md:overflow-x-auto">
-          {quick.map((item) => (
+          {Object.keys(answers).map((item) => (
             <button key={item} onClick={() => send(item)} className="cursor-pointer rounded-full border border-ink/15 px-3 py-1.5 text-sm font-semibold whitespace-nowrap md:px-4 md:py-2 transition hover:border-ink hover:bg-ink hover:text-white">
               {item}
             </button>
           ))}
+          <button onClick={askPerson} disabled={human} className="cursor-pointer rounded-full border border-[#d9b45c] bg-gold/10 px-3 py-1.5 text-sm font-semibold whitespace-nowrap disabled:cursor-default disabled:opacity-50 md:px-4 md:py-2">
+            Talk to a person
+          </button>
         </div>
         <form
           onSubmit={(e) => {
