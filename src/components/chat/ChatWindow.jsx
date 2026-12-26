@@ -7,7 +7,9 @@ import { Paperclip, SendHorizontal, UserRound } from "lucide-react";
 import { motion } from "motion/react";
 
 const start = [{ id: 1, mine: false, text: "Hello! How can we help you with your Kangen Water order?" }];
+const wantsPerson = /(talk|chat|speak|istorya|kausap|storya).*(person|seller|human|tawo|tao)|real person/i;
 const answers = {
+  "How do I order?": "1. Message us here. 2. The seller confirms the total and delivery details. 3. Pay 80% in cash and 20% in Pi coin.",
   "How much is the machine?": "The seller will confirm the price here.",
   "How do I pay with Pi?": "Pay 80% in cash and 20% in Pi coin. Wait for the seller to confirm the total before paying.",
   "Do you deliver?": "The seller will confirm delivery details here.",
@@ -36,6 +38,7 @@ export default function ChatWindow() {
     const mine = { mine: true, text: value.trim() };
     add(mine);
     setText("");
+    if (!human && wantsPerson.test(mine.text)) return askPerson();
     if (human) return;
 
     setBusy(true);
@@ -46,6 +49,12 @@ export default function ChatWindow() {
     } catch {}
     if (!paused.current) add({ mine: false, auto: true, text: reply });
     setBusy(false);
+  }
+
+  function resumeAuto() {
+    paused.current = false;
+    setHuman(false);
+    add({ mine: false, text: "Auto replies are back on." });
   }
 
   function askPerson() {
@@ -82,14 +91,14 @@ export default function ChatWindow() {
           )}
           <div ref={end} />
         </div>
-        <div className="flex flex-wrap gap-2 border-t border-ink/10 px-4 pt-3 md:flex-nowrap md:overflow-x-auto">
+        <div className="flex flex-wrap gap-2 border-t border-ink/10 px-4 pt-3">
           {Object.keys(answers).map((item) => (
             <button key={item} onClick={() => send(item)} className="cursor-pointer rounded-full border border-ink/15 px-3 py-1.5 text-sm font-semibold whitespace-nowrap md:px-4 md:py-2 transition hover:border-ink hover:bg-ink hover:text-white">
               {item}
             </button>
           ))}
-          <button onClick={askPerson} disabled={human} className="cursor-pointer rounded-full border border-[#d9b45c] bg-gold/10 px-3 py-1.5 text-sm font-semibold whitespace-nowrap disabled:cursor-default disabled:opacity-50 md:px-4 md:py-2">
-            Talk to a person
+          <button onClick={human ? resumeAuto : askPerson} className="cursor-pointer rounded-full border border-[#d9b45c] bg-gold/10 px-3 py-1.5 text-sm font-semibold whitespace-nowrap md:px-4 md:py-2">
+            {human ? "Back to auto reply" : "Talk to a person"}
           </button>
         </div>
         <form
@@ -111,7 +120,7 @@ export default function ChatWindow() {
     <aside className="hidden w-80 shrink-0 space-y-4 overflow-y-auto xl:block">
         <div className="rounded-2xl border border-ink/10 bg-white p-5">
           <h2 className="text-lg font-bold">LeveLuk K8</h2>
-          <Image src="/images/machine.png" alt="Sample water ionizer" width={1254} height={1254} sizes="280px" className="mx-auto mt-3 w-48" />
+          <Image src="/images/machine.jpg" alt="Sample water ionizer" width={640} height={640} sizes="280px" className="mx-auto mt-3 w-48 rounded-2xl" />
           <p className="mt-3 text-ink/75">Pay 80% in cash and 20% in Pi coin.</p>
           <Link href="/order" className="mt-4 block rounded-full border border-[#d9b45c] bg-ink py-3 text-center font-bold text-white transition hover:bg-[#1a3358]">Order now</Link>
         </div>

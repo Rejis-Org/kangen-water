@@ -68,7 +68,7 @@ export default function AuthForm({ mode = "login" }) {
       <main className="flex min-h-svh items-center justify-center bg-[linear-gradient(#fff,#e6e9ee)] px-5 py-8 lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-stretch lg:p-0">
         <aside className="relative hidden overflow-hidden bg-[#06101f] lg:block">
           <motion.div initial={{ scale: 1.2, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 2.5, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0">
-            <Image src="/images/kitchen.png" alt="Sample water ionizer on a kitchen counter" fill priority sizes="55vw" className="object-cover object-[85%_center]" />
+            <Image src="/images/auth.jpg" alt="Sample water ionizer on a kitchen counter" fill priority sizes="55vw" className="object-cover object-[70%_center]" />
           </motion.div>
           <div className="absolute inset-0 bg-linear-to-t from-[#06101f]/90 via-[#06101f]/10" />
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 1 }} className="absolute inset-x-0 bottom-0 p-12 text-white">

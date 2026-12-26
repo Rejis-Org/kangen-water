@@ -14,7 +14,7 @@ export default function Navbar() {
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 20));
 
   return (
-    <header className={`sticky top-0 z-20 border-b transition ${scrolled || open ? "border-ink/10 bg-ink/0 bg-[rgb(244_248_255/0.94)] backdrop-blur-xl" : "border-transparent"}`}>
+    <header className={`sticky top-0 z-20 border-b transition ${scrolled || open ? "border-ink/10 bg-[rgb(244_248_255/0.94)] backdrop-blur-xl" : "border-transparent"}`}>
       <nav className="mx-auto grid h-18 max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-5 md:grid-cols-[1fr_auto_1fr]">
         <a href="/">
           <Logo />
